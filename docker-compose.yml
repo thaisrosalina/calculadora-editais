@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: calc-editais-db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: calculadora_editais
+      POSTGRES_USER: calcuser
+      POSTGRES_PASSWORD: calcpass123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
